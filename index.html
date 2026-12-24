@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SBMS1102 anatomy drills</title>
+<meta name="claude:search" content="Interactive anatomy and histology practice for SBMS1102: flashcards, a matching quiz, a tap-in-order sequence drill and tap-the-structure diagrams of bone and spinal cord tracts. Frosted-glass, iOS-style look over soft pink and purple cells, with light and dark modes, for phone, tablet and computer. Covers tissues, cartilage, bone, skeleton, joints, muscles, heart, vessels, lungs, gut, liver, kidneys, reproduction, brain, cranial nerves, spinal cord, nerve pathways and hormones.">
+<meta name="theme-color" content="#f3e4ee">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Anatomy drills">
+<script>try{const t=JSON.parse(localStorage.getItem('sbms-theme'));if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<style>
+/* ---------- Colours: light, then dark (system setting or manual switch) ---------- */
+:root{color-scheme:light;
+--bg:#f3e4ee;--b1:#ffb0cd;--b2:#bda6f2;--b3:#a5d3f7;--b4:#ffd3b0;--cell:#d06a9a;--nuc:#5b2f8f;
+--ink:#241330;--muted:#574466;--hot:#b3144f;--onhot:#fff;--ok:#0f5a3b;--okbg:rgba(190,240,216,.72);--badbg:rgba(255,205,220,.8);
+--glass:rgba(255,255,255,.52);--thick:rgba(255,255,255,.74);--fill:rgba(255,255,255,.5);--hover:rgba(255,255,255,.82);--thumb:rgba(255,255,255,.92);
+--edge:rgba(255,255,255,.35);--rim:rgba(255,255,255,.85);--low:rgba(120,70,130,.12);--hair:rgba(80,40,100,.16);
+--shadow:0 1px 2px rgba(70,25,85,.08),0 8px 20px rgba(70,25,85,.1),0 24px 48px rgba(70,25,85,.1);--scrim:rgba(50,25,65,.32)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#170c22;--b1:#5a1f47;--b2:#3b2374;--b3:#173b62;--b4:#54243a;--cell:#e58ab8;--nuc:#b79aff;
+--ink:#f8eff7;--muted:#cdb9d6;--hot:#ff8db8;--onhot:#2c0a1c;--ok:#a6f0cd;--okbg:rgba(30,96,68,.6);--badbg:rgba(140,30,80,.55);
+--glass:rgba(48,30,68,.5);--thick:rgba(44,27,62,.8);--fill:rgba(255,255,255,.09);--hover:rgba(255,255,255,.17);--thumb:rgba(255,255,255,.18);
+--edge:rgba(255,255,255,.16);--rim:rgba(255,255,255,.28);--low:rgba(0,0,0,.25);--hair:rgba(255,255,255,.1);
+--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.28),0 24px 48px rgba(0,0,0,.3);--scrim:rgba(8,3,14,.58)}}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#170c22;--b1:#5a1f47;--b2:#3b2374;--b3:#173b62;--b4:#54243a;--cell:#e58ab8;--nuc:#b79aff;
+--ink:#f8eff7;--muted:#cdb9d6;--hot:#ff8db8;--onhot:#2c0a1c;--ok:#a6f0cd;--okbg:rgba(30,96,68,.6);--badbg:rgba(140,30,80,.55);
+--glass:rgba(48,30,68,.5);--thick:rgba(44,27,62,.8);--fill:rgba(255,255,255,.09);--hover:rgba(255,255,255,.17);--thumb:rgba(255,255,255,.18);
+--edge:rgba(255,255,255,.16);--rim:rgba(255,255,255,.28);--low:rgba(0,0,0,.25);--hair:rgba(255,255,255,.1);
+--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.28),0 24px 48px rgba(0,0,0,.3);--scrim:rgba(8,3,14,.58)}
+:root{--spring:cubic-bezier(.22,1,.36,1);--top:88px;
+--l:max(16px,env(safe-area-inset-left,0px));--r:max(16px,env(safe-area-inset-right,0px));--b:env(safe-area-inset-bottom,0px);--t:env(safe-area-inset-top,0px)}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+p{max-width:65ch}
+input,select,textarea{font:inherit;font-size:max(16px,1em)}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Backdrop: a calm mesh with a few stained cells, so the glass has something to blur */
+#mesh{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:
+radial-gradient(60% 55% at 8% 4%,var(--b1),transparent 70%),radial-gradient(55% 60% at 96% 12%,var(--b2),transparent 70%),
+radial-gradient(60% 50% at 88% 96%,var(--b4),transparent 70%),radial-gradient(60% 55% at 10% 92%,var(--b3),transparent 70%),var(--bg)}
+#mesh svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---------- Glass ---------- */
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--low),var(--shadow)}
+.thick{background:var(--thick)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--bg)}}
+@media (prefers-reduced-transparency:reduce){.glass{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* ---------- Buttons ---------- */
+button{font:inherit;font-size:16px;line-height:1.3;color:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:16px;cursor:pointer;
+background:var(--fill);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--rim),0 0 0 .5px var(--hair);
+touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .35s var(--spring),background-color .25s,color .25s,box-shadow .25s,opacity .25s}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (hover:hover){button:hover:not(:disabled){background:var(--hover)}.go:hover:not(:disabled){background:var(--hot)!important;filter:brightness(1.08)}}
+.go{background:var(--hot);color:var(--onhot);font-weight:650;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px color-mix(in srgb,var(--hot) 28%,transparent)}
+.round{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
+.quiet{background:none;border-color:transparent;box-shadow:none;color:var(--muted)}
+
+/* ---------- Header and tabs ---------- */
+header{display:flex;align-items:center;gap:10px;padding:calc(var(--t) + 12px) var(--r) 10px var(--l)}
+h1{flex:1;font-size:22px;line-height:1.1;letter-spacing:-.02em;font-weight:750}
+nav{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(max(var(--b),10px) + 2px);width:min(430px,calc(100% - var(--l) - var(--r)));display:grid;grid-template-columns:repeat(4,1fr);padding:5px;border-radius:30px}
+nav button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:4px 2px;border-radius:25px;font-size:13px;font-weight:600;background:none!important;border:0;box-shadow:none;color:var(--muted)}
+nav button[aria-selected=true]{color:var(--hot)}
+nav .full{display:none}
+#thumb{position:absolute;top:5px;bottom:5px;left:0;border-radius:25px;background:var(--thumb);box-shadow:inset 0 1px 0 var(--rim),0 2px 8px rgba(50,20,60,.16);transition:transform .5s var(--spring),width .5s var(--spring)}
+
+/* ---------- Layout: phone first ---------- */
+#app{padding:4px var(--r) calc(var(--b) + 104px) var(--l);max-width:1240px;margin:auto}
+section{display:grid;gap:14px;align-content:start;outline:0}
+#open{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:12px;padding:8px 16px;border-radius:22px;text-align:left}
+#open span{color:var(--muted)}#open b{flex:1;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Topic list: a bottom sheet on a phone, a sidebar on anything wider */
+#side{position:fixed;z-index:50;left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));bottom:max(8px,var(--b));max-height:76vh;max-height:76dvh;display:flex;flex-direction:column;border-radius:32px;overflow:hidden;
+transform:translateY(calc(100% + 60px));visibility:hidden;transition:transform .55s var(--spring),visibility 0s .55s}
+#side.open{transform:none;visibility:visible;transition:transform .55s var(--spring)}
+#sh{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 8px 20px;font-size:19px;font-weight:700}
+.list{overflow-y:auto;overscroll-behavior:contain;padding:2px 10px 12px;display:grid;gap:4px;align-content:start}
+.list button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:none;border-color:transparent;box-shadow:none;border-radius:14px;padding:9px 12px}
+.list button[aria-pressed=true]{background:var(--thumb);font-weight:650;box-shadow:inset 0 1px 0 var(--rim),0 1px 5px rgba(50,20,60,.14)}
+.list small{font-size:14px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+#scrim{position:fixed;inset:0;z-index:40;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .35s}
+#scrim.open{opacity:1;pointer-events:auto}
+
+/* ---------- Flashcards ---------- */
+#card{display:grid;place-content:center;width:100%;min-height:clamp(230px,40vh,460px);text-align:center;font-size:clamp(21px,3.2vw,30px);line-height:1.32;letter-spacing:-.01em;padding:28px 22px;border-radius:32px;text-wrap:balance}
+#card.glass{background:var(--glass);border-color:var(--edge);box-shadow:inset 0 1px 0 var(--rim),inset 0 -1px 0 var(--low),var(--shadow)}
+#card.back{background:var(--thick)}
+#card small{display:block;font-size:15px;letter-spacing:0;margin-top:16px;color:var(--hot)}
+.acts{display:grid;grid-template-columns:48px 1fr 1fr 48px;gap:8px}.acts button{min-height:52px;border-radius:26px;padding:6px 10px}.acts .round{width:48px;height:52px;border-radius:26px;padding:0}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+#bar{height:8px;border-radius:8px;background:var(--fill);box-shadow:0 0 0 .5px var(--hair);overflow:hidden}
+#bar i{display:block;height:100%;width:100%;border-radius:8px;background:var(--hot);transform-origin:left;transform:scaleX(0);transition:transform .6s var(--spring)}
+
+/* ---------- Match, order, structure ---------- */
+.panel{border-radius:28px;padding:18px 16px;display:grid;gap:12px}
+.panel p{color:var(--muted)}
+.panel p[role=status]{color:var(--ink);font-weight:600;min-height:1.5em}
+.panel>.go{justify-self:start;border-radius:24px;padding-inline:22px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cols div{display:grid;gap:8px;align-content:start}
+.cols button{text-align:left;min-height:64px;padding:8px 12px;overflow-wrap:anywhere;hyphens:auto}
+.cols button.sel{outline:3px solid var(--hot);outline-offset:-1px;background:var(--thumb)}
+.cols button.done{background:var(--okbg);color:var(--ok);opacity:1}.cols button.done::after{content:" ✓"}
+.bad{background:var(--badbg)!important;border:1px dashed var(--hot)!important}
+.steps{display:grid;gap:12px}
+#seq{margin:0;padding:12px 14px 12px 42px;min-height:56px;border-radius:18px;background:var(--fill);box-shadow:inset 0 1px 4px var(--low),0 0 0 .5px var(--hair)}
+#seq li{padding:4px 0}#seq li::marker{color:var(--hot);font-weight:700}
+#pool{display:flex;flex-wrap:wrap;gap:8px;align-content:start}#pool button{text-align:left}
+#fig{overflow-x:auto;border-radius:20px;-webkit-overflow-scrolling:touch}
+#bone{display:block;width:100%;border-radius:20px;touch-action:manipulation}#bone [data-k]{cursor:pointer}
+#fig.big #bone{width:230%}
+.btns{display:flex;flex-wrap:wrap;gap:8px}.btns button{border-radius:24px;padding-inline:22px}
+
+/* ---------- Dialogs ---------- */
+dialog{color:var(--ink);border-radius:32px;padding:24px;width:min(460px,calc(100% - 32px));max-height:85vh;overflow:auto;margin:auto}
+dialog::backdrop{background:var(--scrim)}
+dialog[open]{animation:pop .45s var(--spring)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+dialog h2{margin-bottom:10px}dialog p{margin-bottom:14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:0 0 18px;align-items:baseline}dd{margin:0}
+kbd{font:600 14px/1 inherit;font-family:inherit;padding:5px 9px;border-radius:8px;background:var(--fill);box-shadow:0 0 0 1px var(--hair);white-space:nowrap}
+
+@media (max-width:639.98px){#side{background:var(--thick)}}
+@media (max-width:400px){.acts{grid-template-columns:44px 1fr 1fr 44px;gap:6px}.acts .round{width:44px}.acts button{font-size:15px;padding-inline:6px}.panel{padding-inline:14px}.cols{gap:8px}.cols button{font-size:15px;padding-inline:9px}}
+
+/* ---------- Tablet: sidebar beside the drill ---------- */
+@media (min-width:640px){
+header{position:sticky;top:0;z-index:20;max-width:1240px;margin:auto;padding-bottom:12px}
+h1{font-size:19px;max-width:8em}
+nav{position:relative;left:auto;bottom:auto;transform:none;width:auto;flex:none;grid-template-columns:repeat(4,auto);margin-left:auto;border-radius:27px}
+nav button{min-height:44px;padding:6px 14px;font-size:15px;border-radius:22px}nav svg{display:none}#thumb{border-radius:22px}
+#app{display:grid;grid-template-columns:minmax(200px,31%) minmax(0,1fr);gap:18px;align-items:start;padding-bottom:calc(var(--b) + 32px)}
+#open,#scrim,#shut,#zoom{display:none}
+#side{position:sticky;z-index:1;inset:auto;top:calc(var(--t) + var(--top));transform:none;visibility:visible;transition:none;max-height:calc(100vh - var(--top) - 24px);max-height:calc(100dvh - var(--t) - var(--top) - 24px);border-radius:28px}
+#sh{padding:14px 20px 8px;font-size:17px}
+.panel{padding:24px}
+#fig.big #bone{width:100%}
+}
+/* ---------- Computer and landscape iPad ---------- */
+@media (min-width:1025px){
+h1{font-size:23px;max-width:none}
+nav button{padding-inline:18px}nav .short{display:none}nav .full{display:inline}
+#app{grid-template-columns:300px minmax(0,1fr);gap:24px}
+.acts{grid-template-columns:52px 1fr 1fr 52px;gap:12px}
+.steps{grid-template-columns:1fr 1fr;align-items:start}
+.cols{gap:16px}
+}
+/* Phone held sideways: let the bar scroll away */
+@media (min-width:640px) and (max-height:500px){header{position:relative}#side{top:12px;max-height:calc(100dvh - 24px)}#card{min-height:190px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}button:active:not(:disabled){transform:none}}
+</style></head><body>
+<div id="mesh" aria-hidden="true"><svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice"><defs><g id="c"><path d="M-78-14C-70-66-12-84 34-66 84-46 92 12 62 50 30 88-32 78-60 46-76 28-82 8-78-14Z" fill="var(--cell)" opacity=".14"/><ellipse cx="6" cy="-4" rx="26" ry="22" fill="var(--nuc)" opacity=".18"/></g></defs><use href="#c" x="455" y="150"/><use href="#c" transform="translate(760 250) rotate(70) scale(1.5)"/><use href="#c" transform="translate(150 330) rotate(160) scale(1.3)"/><use href="#c" transform="translate(520 560) rotate(210) scale(1.7)"/><use href="#c" transform="translate(1040 480) rotate(20) scale(1.2)"/><use href="#c" transform="translate(720 790) rotate(120) scale(1.1)"/><use href="#c" transform="translate(240 780) rotate(300) scale(1.4)"/><use href="#c" transform="translate(1010 110) rotate(250)"/></svg></div>
+
+<header id="top"><h1>SBMS1102 anatomy drills</h1>
+<nav class="glass" role="tablist" aria-label="Drills" id="tabs"><span id="thumb" aria-hidden="true"></span>
+<button role="tab" id="t-cards" aria-controls="cards" data-t="cards"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="14" height="12" rx="3"/><path d="M7 4h11a3 3 0 0 1 3 3v9"/></svg><span class="short">Cards</span><span class="full">Flashcards</span></button>
+<button role="tab" id="t-match" aria-controls="match" data-t="match"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7 7.5 17 16.5M7 16.5 17 7.5"/></svg><span>Match</span></button>
+<button role="tab" id="t-order" aria-controls="order" data-t="order"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M4 12h9M4 18h9M18 5v14M15 16l3 3 3-3"/></svg><span class="short">Order</span><span class="full">Put in order</span></button>
+<button role="tab" id="t-spot" aria-controls="spot" data-t="spot"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span class="short">Structure</span><span class="full">Tap the structure</span></button></nav>
+<button class="round glass" id="theme"></button>
+<button class="round glass" id="help" aria-label="Help and shortcuts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3M12 18.2v.1"/></svg></button></header>
+
+<div id="app">
+<aside id="side" class="glass" aria-labelledby="st"><div id="sh"><span id="st">Topics</span><button id="shut">Done</button></div>
+<div class="list" id="topics" data-for="cards"></div><div class="list" id="sets" data-for="match"></div><div class="list" id="seqs" data-for="order"></div><div class="list" id="figs" data-for="spot"></div></aside>
+<main id="main"><noscript><p>These drills need JavaScript. If you opened the file in a preview, open it in a web browser instead.</p></noscript>
+<button id="open" class="glass" aria-haspopup="true" aria-expanded="false" aria-controls="side"><span id="ok1">Topic</span><b id="ok2"></b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+<section id="cards" role="tabpanel" aria-labelledby="t-cards"><button id="card" class="glass" aria-live="polite"></button>
+<div class="acts"><button class="round" id="prev" aria-label="Previous card"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button id="again">Show again soon</button><button id="got" class="go">Got it</button><button class="round" id="next" aria-label="Next card"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div>
+<div id="bar" aria-hidden="true"><i></i></div><div class="foot"><p id="cstat" role="status"></p><button id="reset" class="quiet">Reset progress</button></div></section>
+<section id="match" role="tabpanel" aria-labelledby="t-match" hidden><div class="panel glass"><h2 id="mh"></h2><p>Tap one on the left, then its partner on the right.</p><p id="mstat" role="status"></p><div class="cols"><div id="ml"></div><div id="mr"></div></div><button id="mnew" class="go">New round</button></div></section>
+<section id="order" role="tabpanel" aria-labelledby="t-order" hidden><div class="panel glass"><h2 id="oh"></h2><p>Tap the steps in the correct order.</p><p id="ostat" role="status"></p><div class="steps"><ol id="seq" aria-label="Your order so far"></ol><div id="pool"></div></div><button id="onew" class="go">Shuffle and restart</button></div></section>
+<section id="spot" role="tabpanel" aria-labelledby="t-spot" hidden><div class="panel glass"><h2 id="sq"></h2><p id="sstat" role="status"></p><div id="fig"><svg id="bone" viewBox="0 0 760 420" role="group" aria-label="Labelling diagram"></svg></div><div class="btns"><button id="snext" class="go">Next structure</button><button id="zoom" aria-pressed="false">Enlarge</button></div><p id="snote"></p></div></section>
+</main></div>
+<div id="scrim"></div>
+<dialog id="hd" class="glass thick" aria-labelledby="hh"><h2 id="hh">Help and shortcuts</h2><p>All 10 sections: tissues, skeleton, muscles, heart and lungs, digestion, kidneys, reproduction, brain and spinal cord, nerve pathways, and hormones.</p>
+<dl><dt><kbd>Space</kbd></dt><dd>Flip the card</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next card. In Match and Put in order, the previous or next set. In Tap the structure, → gives the next structure.</dd><dt><kbd>1</kbd></dt><dd>Show again soon</dd><dt><kbd>2</kbd></dt><dd>Got it</dd></dl><p>Your progress is saved in this browser, on this device.</p><form method="dialog"><button class="go">Done</button></form></dialog>
+<dialog id="rd" class="glass thick" aria-labelledby="rh"><h2 id="rh">Reset progress?</h2><p id="rt"></p><form method="dialog" class="btns"><button value="">Cancel</button><button value="y" class="go">Reset</button></form></dialog>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),phone=matchMedia('(max-width:639.98px)'),night=matchMedia('(prefers-color-scheme:dark)');
+const move=(el,from,ms=460)=>{if(calm.matches||!el.animate)return;el.getAnimations().forEach(a=>a.id=='m'&&a.cancel());el.animate([from,{transform:'none',opacity:1}],{id:'m',duration:ms,easing:'cubic-bezier(.22,1,.36,1)'})};
+const press=(box,i)=>[...$(box).children].forEach((b,n)=>b.setAttribute('aria-pressed',n==i));
+// id, topic, question, answer
+const C=[
+['e1','Epithelium','Which epithelium allows diffusion and filtration where protection is not important?','Simple squamous (air sacs, kidney corpuscles, vessel lining)'],
+['e2','Epithelium','Single layer, nuclei at different levels, often ciliated. Name it and its classic site.','Pseudostratified columnar; trachea'],
+['e3','Epithelium','Dome-shaped surface cells that flatten when stretched. Name it and three sites.','Transitional; ureters, urinary bladder, part of the urethra'],
+['e4','Epithelium','What lines the kidney tubules?','Simple cuboidal epithelium (secretion and absorption)'],
+['e5','Epithelium','What lines most of the digestive tract, gallbladder and uterus?','Simple columnar epithelium'],
+['e6','Epithelium','Where is stratified squamous epithelium keratinised? Where is it not?','Keratinised: epidermis. Non-keratinised: mouth, oesophagus, vagina'],
+['e7','Epithelium','Which epithelium has generally two layers and lines the largest sweat gland ducts?','Stratified cuboidal'],
+['e8','Epithelium','Which stratified epithelium is rare, with small amounts in the male urethra?','Stratified columnar'],
+['e9','Epithelium','Endothelium or mesothelium: which lines blood vessels?','Endothelium. Mesothelium covers organs such as intestine, lung and heart'],
+['g1','Glands','Which secretion mode ruptures the entire cell? Give an example.','Holocrine; sebaceous gland'],
+['g2','Glands','Which secretion mode uses exocytosis with no cell damage?','Merocrine (sweat, saliva)'],
+['g3','Glands','Which secretion mode pinches off apical cytoplasm?','Apocrine (armpits, mammary gland)'],
+['g4','Glands','What duct feature makes a gland compound?','The duct branches. In a simple gland it does not'],
+['g5','Glands','Serous or mucous: which secretion is thin and enzyme-rich?','Serous (e.g. amylase in saliva)'],
+['g6','Glands','What gland shape are Brunner’s glands? And salivary glands?','Brunner’s: compound tubular. Salivary: compound tubuloalveolar'],
+['c1','Connective tissue','What is the common embryonic origin of all connective tissue?','Mesenchyme'],
+['c2','Connective tissue','Which fibre needs silver stain, and what collagen type is it?','Reticular fibre; type III collagen'],
+['c3','Connective tissue','Which fibre is best shown with aldehyde fuchsin?','Elastic fibre'],
+['c4','Connective tissue','Which fibre is pink and wavy with H&E, and mainly type I collagen?','Collagen fibre'],
+['c5','Connective tissue','Which connective tissue forms the lamina propria?','Loose areolar'],
+['c6','Connective tissue','Which connective tissue forms the dermis and joint capsules, and why?','Dense irregular; it withstands tension from many directions'],
+['c7','Connective tissue','Which connective tissue has no fibres in its matrix?','Blood (matrix is plasma)'],
+['k1','Cartilage','Which two sites of cartilage in the slides have no perichondrium?','Articular (hyaline) cartilage and fibrocartilage'],
+['k2','Cartilage','Why does cartilage repair poorly?','It is avascular, so cells rely on diffusion through the matrix'],
+['k3','Cartilage','Which cartilage does not calcify with age?','Elastic cartilage'],
+['k4','Cartilage','Which cartilage is rich in type I collagen? Give two sites.','Fibrocartilage; intervertebral disc and pubic symphysis'],
+['k5','Cartilage','Interstitial versus appositional growth?','Interstitial: chondrocytes divide. Appositional: chondrogenic cells in the perichondrium differentiate'],
+['k6','Cartilage','What makes cartilage firm, and what makes it resilient?','Firm: collagen. Resilient: proteoglycans'],
+['k7','Cartilage','Which matrix is rich in proteoglycans and stains deeply?','Territorial matrix. Interterritorial matrix is rich in collagen'],
+['b1','Bone','From which cells do osteoclasts arise?','Fusion of monocytes'],
+['b2','Bone','What is a Howship’s lacuna?','The shallow space between an osteoclast and the trabecular surface'],
+['b3','Bone','What percentage of bone cells are osteocytes?','90–95%'],
+['b4','Bone','Give the composition of bone matrix.','15% water, 30% collagen fibres, 55% crystallised mineral salts'],
+['b5','Bone','What is osteoid?','Newly formed bone matrix'],
+['b6','Bone','Which canal runs at right angles to join osteonal canals to the periosteal supply?','Perforating (Volkmann’s) canal'],
+['b7','Bone','What does the osteonal (haversian) canal contain?','Blood vessels, lymphatic vessels and nerves'],
+['b8','Bone','Compact or spongy bone: which has no osteons, and what is it made of?','Spongy bone; a meshwork of trabeculae'],
+['b9','Bone','Which type of osteogenesis forms flat skull bones?','Membranous (intramembranous)'],
+['b10','Bone','Which two cartilage regions remain after chondral osteogenesis in a young adult?','Articular cartilage and epiphyseal plate'],
+['b11','Bone','Where is red marrow, and where is yellow marrow, in an adult long bone?','Red: spaces of spongy bone. Yellow: medullary cavity'],
+['m1','Muscle and nerve','Which muscle is striated, branching and usually uninucleate?','Cardiac, joined by intercalated discs'],
+['m2','Muscle and nerve','Which muscle is spindle-shaped with a central nucleus and no striations?','Smooth'],
+['m3','Muscle and nerve','Which muscle fibres are long, cylindrical and multinucleate?','Skeletal'],
+['m4','Muscle and nerve','Name the three connective tissue wraps of skeletal muscle, outside in.','Epimysium, perimysium, endomysium'],
+['n1','Muscle and nerve','Which cells myelinate the CNS and the PNS?','CNS: oligodendrocytes. PNS: Schwann cells'],
+['n2','Muscle and nerve','Which glial cell forms the blood-brain barrier and recycles transmitter?','Astrocyte'],
+['n3','Muscle and nerve','Which glial cell becomes a brain macrophage after injury?','Microglia'],
+['n4','Muscle and nerve','Ganglion versus nucleus?','Ganglion: neurons grouped in the PNS, in a capsule. Nucleus: neurons grouped in the CNS'],
+['n5','Muscle and nerve','Grey matter versus white matter?','Grey: mainly cell bodies. White: mainly nerve fibres or axons'],
+["s1", "Skull and spine", "How many bones: adult, and at birth?", "206 in an adult; about 300 at birth"],
+["s2", "Skull and spine", "Which cranial bones are paired?", "Parietal and temporal"],
+["s3", "Skull and spine", "Give the vertebral counts from top to bottom.", "7 cervical, 12 thoracic, 5 lumbar, 5 fused sacral, 4 fused coccygeal"],
+["s4", "Skull and spine", "Which spinal curves are convex anteriorly?", "Cervical and lumbar"],
+["s5", "Skull and spine", "Scoliosis, kyphosis, lordosis: define each.", "Lateral curve; excessive outward curve; excessive inward curve"],
+["s6", "Skull and spine", "Which vertebral feature is unique to the cervical region?", "Transverse foramen"],
+["s7", "Skull and spine", "Which feature marks a thoracic vertebra?", "Costal facets for the ribs"],
+["s8", "Skull and spine", "Which cervical vertebrae do not have a bifid spine?", "C1 and C7"],
+["s9", "Skull and spine", "Which joint nods “yes”, and which turns “no”?", "Atlanto-occipital; atlantoaxial"],
+["s10", "Skull and spine", "Which ligament holds the dens in place?", "Transverse ligament"],
+["s11", "Skull and spine", "What are the two parts of an intervertebral disc?", "Annulus fibrosus (fibrocartilage) and nucleus pulposus (jelly-like)"],
+["s12", "Skull and spine", "Which opening is used for a caudal epidural block?", "Sacral hiatus"],
+["s13", "Skull and spine", "True, false and floating ribs: which numbers?", "1–7, 8–10, 11–12"],
+["l1", "Limb bones", "Which bones form the pectoral girdle?", "Clavicle and scapula"],
+["l2", "Limb bones", "Which three bones fuse into the hip bone?", "Ilium, ischium and pubis"],
+["l3", "Limb bones", "How many carpals, and how many tarsals?", "8 carpals, 7 tarsals"],
+["l4", "Limb bones", "How does the female pubic arch differ from the male?", "Wider: more than 100°, against less than 90°"],
+["l5", "Limb bones", "Which opening does the sciatic nerve pass through?", "Greater sciatic foramen"],
+["l6", "Limb bones", "Name the longest and the smallest bone.", "Femur; stapes"],
+["l7", "Limb bones", "Which shapes of bone have no marrow cavity?", "Short, flat and irregular bones"],
+["j1", "Joints", "Name the three structural joint types, least to most mobile.", "Fibrous, cartilaginous, synovial"],
+["j2", "Joints", "Why is the shoulder more mobile and less stable than the hip?", "The glenoid is shallow; the acetabulum is deep"],
+["j3", "Joints", "What is the labrum made of?", "Fibrocartilage"],
+["j4", "Joints", "Which ligament holds the head of the radius?", "Annular ligament"],
+["j5", "Joints", "Which humeral surface meets the radius, and which meets the ulna?", "Capitulum meets the radius; trochlea meets the ulna"],
+["j6", "Joints", "What do the cruciate ligaments maintain?", "Anteroposterior stability of the knee"],
+["j7", "Joints", "Give three jobs of the menisci.", "Reduce friction, disperse body weight, absorb shock"],
+["j8", "Joints", "Which side of the ankle is weaker, and what tears it?", "Lateral; forced inversion"],
+["j9", "Joints", "Which two joints make up the transverse tarsal joints?", "Calcaneocuboid and talonavicular"],
+["v1", "Movements", "Which movement places the palm anteriorly?", "Supination, as in the anatomical position"],
+["v2", "Movements", "Which movements make up circumduction?", "Flexion, extension, abduction and adduction"],
+["v3", "Movements", "Where does thumb opposition occur?", "First carpometacarpal joint"],
+["v4", "Movements", "Which movements occur at the ankle joint?", "Dorsiflexion and plantar flexion"],
+["v5", "Movements", "Main movement of the thoracic vertebrae, and what limits the others?", "Rotation; the ribs"],
+["mu1", "Head and trunk muscles", "Origin or insertion: which end usually moves?", "Insertion, usually the distal end"],
+["mu2", "Head and trunk muscles", "What do tendons and ligaments each connect?", "Tendon: muscle to bone. Ligament: bone to bone"],
+["mu3", "Head and trunk muscles", "Which muscle closes the eye?", "Orbicularis oculi"],
+["mu4", "Head and trunk muscles", "Which two muscles elevate the jaw?", "Temporalis and masseter"],
+["mu5", "Head and trunk muscles", "Which abdominal muscles flex and rotate the trunk?", "Obliques"],
+["mu6", "Head and trunk muscles", "What is the chief extensor of the vertebral column?", "Erector spinae"],
+["mu7", "Head and trunk muscles", "Name four scapular actions of trapezius.", "Elevation, depression, retraction, upward rotation"],
+["mu8", "Head and trunk muscles", "What does serratus anterior do, and what follows its paralysis?", "Protraction and upward rotation; winged scapula"],
+["mu9", "Head and trunk muscles", "What bounds the triangle of auscultation?", "Trapezius, latissimus dorsi, medial border of scapula"],
+["mu10", "Upper limb muscles", "Give three actions of latissimus dorsi on the arm.", "Adduction, medial rotation, extension"],
+["mu11", "Upper limb muscles", "Give three actions of pectoralis major on the arm.", "Adduction, medial rotation, flexion"],
+["mu12", "Upper limb muscles", "Which muscle is the main abductor of the arm in the slides?", "Deltoid"],
+["mu13", "Upper limb muscles", "What does the rotator cuff do?", "Stabilises the shoulder joint"],
+["mu14", "Upper limb muscles", "Which three muscles flex the elbow?", "Biceps brachii, brachialis, brachioradialis"],
+["mu15", "Upper limb muscles", "Where does biceps brachii insert, and what extra action does this give?", "Radial tuberosity; supination"],
+["mu16", "Upper limb muscles", "Name the three heads of triceps.", "Long, lateral, deep (medial)"],
+["mu17", "Upper limb muscles", "Golfer’s elbow: which epicondyle and which muscles?", "Medial; superficial forearm flexors"],
+["mu18", "Upper limb muscles", "Tennis elbow: which epicondyle and which muscles?", "Lateral; superficial forearm extensors"],
+["mu19", "Upper limb muscles", "Dorsal and palmar interossei: which abduct and which adduct?", "Dorsal abduct (DAB); palmar adduct (PAD)"],
+["mu20", "Upper limb muscles", "Action of the lumbricals?", "Flex MCP, extend PIP and DIP"],
+["mu21", "Upper limb muscles", "Which muscles give a precision grip?", "Short muscles of the hand"],
+["mu22", "Lower limb muscles", "Largest muscle, and its action?", "Gluteus maximus; extends the hip"],
+["mu23", "Lower limb muscles", "Longest muscle, and its actions?", "Sartorius; flexes hip and knee"],
+["mu24", "Lower limb muscles", "Origin and actions of the hamstrings?", "Ischial tuberosity; extend hip, flex knee"],
+["mu25", "Lower limb muscles", "What does quadriceps do at the knee?", "Extends it"],
+["mu26", "Lower limb muscles", "Which nerve must gluteal injections avoid?", "Sciatic nerve"],
+["mu27", "Lower limb muscles", "Action of the medial thigh compartment?", "Adduction of the hip"],
+["mu28", "Lower limb muscles", "Which muscles form triceps surae, and which tendon do they share?", "Gastrocnemius and soleus; calcaneal (Achilles) tendon"],
+["mu29", "Lower limb muscles", "Which muscles evert the foot?", "Peroneus longus and brevis"],
+["mu30", "Lower limb muscles", "Which muscles invert the foot?", "Tibialis anterior and tibialis posterior"],
+["mu31", "Lower limb muscles", "Actions of the anterior leg compartment?", "Dorsiflexion, inversion, toe extension"],
+["mu32", "Lower limb muscles", "Which vein links superficial to deep veins in the calf?", "Perforating vein"],
+["cv1", "Heart", "Which chamber mainly forms the base of the heart?", "Left atrium"],
+["cv2", "Heart", "Surface position of the apex?", "5th intercostal space, midclavicular line"],
+["cv3", "Heart", "Name the pericardial layers from outside in.", "Fibrous, parietal serous, pericardial cavity, visceral serous (epicardium)"],
+["cv4", "Heart", "What is cardiac tamponade?", "Fluid or blood in the pericardial cavity compresses the heart, so it cannot fill"],
+["cv5", "Heart", "What does the foramen ovale become?", "Fossa ovalis"],
+["cv6", "Heart", "Which valves close during ventricular contraction?", "AV valves: tricuspid and mitral"],
+["cv7", "Heart", "What stops AV valve flaps everting?", "Papillary muscles pulling on the chordae tendineae"],
+["cv8", "Heart", "What does the LAD supply?", "Anterior walls of both ventricles, anterior 2/3 of the septum, apex"],
+["cv9", "Heart", "What does the circumflex artery supply?", "Left atrium and posterior wall of the left ventricle"],
+["cv10", "Heart", "Into what does the coronary sinus drain?", "Right atrium"],
+["cv11", "Heart", "Where is the SA node?", "Right atrium, near the opening of the superior vena cava"],
+["cv12", "Heart", "Effects of the vagus nerve on the heart?", "Slows the rate and reduces the force"],
+["cv13", "Heart", "Where may heart pain be referred?", "Left shoulder or left upper limb (T1–T4)"],
+["cv14", "Vessels and lymph", "Name the tunics from inside out.", "Intima, media, adventitia (externa)"],
+["cv15", "Vessels and lymph", "Which capillary is most permeable? Give two sites.", "Sinusoid; liver and bone marrow (also spleen, adrenal medulla)"],
+["cv16", "Vessels and lymph", "Three aids to venous return?", "Respiratory pump, muscular pump, venous valves"],
+["cv17", "Vessels and lymph", "Name the three branches of the aortic arch in order.", "Brachiocephalic trunk, left common carotid, left subclavian"],
+["cv18", "Vessels and lymph", "Where does axillary artery become brachial?", "Inferior border of teres major"],
+["cv19", "Vessels and lymph", "Vertebral levels of the coeliac trunk, SMA and IMA?", "Upper L1, lower L1, L3"],
+["cv20", "Vessels and lymph", "Name the three branches of the coeliac trunk.", "Left gastric, splenic, common hepatic"],
+["cv21", "Vessels and lymph", "Where does each gonadal vein drain?", "Right: inferior vena cava. Left: left renal vein"],
+["cv22", "Vessels and lymph", "Where does the azygos vein drain?", "Superior vena cava"],
+["cv23", "Vessels and lymph", "External and internal jugular veins: what does each join?", "External: subclavian. Internal: brachiocephalic"],
+["cv24", "Vessels and lymph", "Which regions drain to the right lymphatic duct?", "Right head and neck, right upper limb, right thorax"],
+["cv25", "Vessels and lymph", "Where does the thoracic duct empty?", "Left subclavian vein, near the left internal jugular"],
+["cv26", "Respiratory", "Where does the conducting zone end?", "Terminal bronchioles"],
+["cv27", "Respiratory", "What does the nasopharynx contain?", "Pharyngeal tonsil and opening of the Eustachian tube"],
+["cv28", "Respiratory", "Name the unpaired laryngeal cartilages.", "Epiglottis, thyroid, cricoid"],
+["cv29", "Respiratory", "Name the paired laryngeal cartilages.", "Arytenoid, corniculate, cuneiform"],
+["cv30", "Respiratory", "Site of an emergency cricothyrotomy?", "Cricothyroid ligament"],
+["cv31", "Respiratory", "How does the right main bronchus differ from the left?", "Wider, shorter and more vertical"],
+["cv32", "Respiratory", "What is the carina?", "The sensitive ridge where the trachea divides; triggers coughing"],
+["cv33", "Respiratory", "Type I and type II alveolar cells: shape and job?", "I: squamous, gas exchange. II: cuboidal, surfactant"],
+["cv34", "Respiratory", "What are the layers of the respiratory membrane?", "Alveolar epithelium, fused basement membranes, capillary endothelium"],
+["cv35", "Respiratory", "What is a tension pneumothorax?", "Air enters the pleural space but cannot leave; lung collapse and pressure on the heart"],
+["cv36", "Respiratory", "Borders of the chest drain safety triangle?", "Lateral pectoralis major, lateral latissimus dorsi, 5th intercostal space"],
+["cv37", "Respiratory", "Fissures of the right and left lungs?", "Right: horizontal and oblique. Left: oblique only"],
+["cv38", "Respiratory", "Roots of the phrenic nerve?", "C3–C5"],
+["cv39", "Respiratory", "Surface line of the horizontal and oblique fissures?", "Horizontal: rib 4. Oblique: T4 to rib 6"],
+["cv40", "Respiratory", "Which muscles drive quiet inhalation?", "Diaphragm and external intercostals"],
+["gi1", "GI tract", "Which masticatory muscle depresses the jaw?", "Lateral pterygoid"],
+["gi2", "GI tract", "What does the soft palate close during swallowing?", "The nasal passages"],
+["gi3", "GI tract", "Name the four layers of the GI wall from the lumen out.", "Mucosa, submucosa, muscularis externa, serosa or adventitia"],
+["gi4", "GI tract", "Name the three parts of the mucosa.", "Epithelium, lamina propria, muscularis mucosae"],
+["gi5", "GI tract", "Where is Meissner’s plexus, and what does it control?", "Submucosa; gland secretion"],
+["gi6", "GI tract", "Where is Auerbach’s plexus?", "Between the circular and longitudinal muscle layers"],
+["gi7", "GI tract", "Epithelium of the oesophagus?", "Non-keratinised stratified squamous"],
+["gi8", "GI tract", "Serosa or adventitia: which has a layer of squamous epithelium?", "Serosa"],
+["gi9", "GI tract", "Where does the oesophagus begin, and where does it pierce the diaphragm?", "C6; T10"],
+["gi10", "GI tract", "Name the four regions of the stomach.", "Cardia, fundus, body, pylorus"],
+["gi11", "GI tract", "Muscle layers of the stomach from outside in?", "Longitudinal, circular, oblique"],
+["gi12", "GI tract", "Rugae and plicae circulares: which are permanent?", "Plicae circulares"],
+["gi13", "GI tract", "Which vessel in a villus carries absorbed lipids?", "Lacteal"],
+["gi14", "GI tract", "Which region has Brunner’s glands?", "Duodenum"],
+["gi15", "GI tract", "Which region has Peyer’s patches?", "Ileum"],
+["gi16", "GI tract", "Arcades and vasa recta: jejunum versus ileum?", "Jejunum: 1–2 arcades, long vasa recta. Ileum: 3 or more, short"],
+["gi17", "GI tract", "What do Paneth cells secrete, and where are they?", "Lysozyme and defensins; base of the crypts"],
+["gi18", "GI tract", "Which colon segments are retroperitoneal?", "Ascending and descending"],
+["gi19", "GI tract", "What does the mesentery carry?", "Blood vessels, lymphatics and nerves, plus stored fat"],
+["gi20", "GI tract", "Three external features of the colon?", "Taeniae coli, haustra, epiploic appendages"],
+["gi21", "GI tract", "What opens at the hepatopancreatic papilla?", "The united common bile duct and main pancreatic duct"],
+["gi22", "GI tract", "Where does appendicitis pain settle?", "Lower right quadrant, with rebound pain"],
+["gi23", "GI tract", "Internal and external anal sphincters: which is voluntary?", "External (skeletal muscle)"],
+["gi24", "GI tract", "What changes at the pectinate line?", "Epithelium, and visceral to somatic innervation"],
+["ac1", "Liver, pancreas, glands", "Which tongue papillae lack taste buds?", "Filiform"],
+["ac2", "Liver, pancreas, glands", "Which tonsils make up Waldeyer’s ring?", "Pharyngeal, tubal, palatine, lingual"],
+["ac3", "Liver, pancreas, glands", "Where does the parotid duct open?", "Opposite the second upper molar"],
+["ac4", "Liver, pancreas, glands", "Parotid, submandibular, sublingual: which is serous, mixed, mostly mucous?", "In that order"],
+["ac5", "Liver, pancreas, glands", "Which salivary gland produces 70% of saliva?", "Submandibular"],
+["ac6", "Liver, pancreas, glands", "What do parietal cells secrete?", "Hydrochloric acid (and intrinsic factor, in the figure)"],
+["ac7", "Liver, pancreas, glands", "What do chief cells secrete?", "Pepsinogen and gastric lipase"],
+["ac8", "Liver, pancreas, glands", "Histamine, gastrin, somatostatin: which gastric cells make them?", "ECL cells, G cells, D cells"],
+["ac9", "Liver, pancreas, glands", "Which stomach region has the most parietal cells?", "Fundus and body"],
+["ac10", "Liver, pancreas, glands", "Alpha, beta, delta cells: name the hormones.", "Glucagon, insulin, somatostatin"],
+["ac11", "Liver, pancreas, glands", "How do islets look compared with acini in H&E?", "Paler"],
+["ac12", "Liver, pancreas, glands", "Which artery supplies the body and tail of the pancreas?", "Splenic artery"],
+["ac13", "Liver, pancreas, glands", "Name the four anatomical lobes of the liver.", "Right, left, caudate, quadrate"],
+["ac14", "Liver, pancreas, glands", "Round ligament: remnant of which vessel?", "Umbilical vein"],
+["ac15", "Liver, pancreas, glands", "Ligamentum venosum: remnant of which vessel?", "Ductus venosus"],
+["ac16", "Liver, pancreas, glands", "What makes up a portal triad?", "Portal vein, hepatic artery, bile duct"],
+["ac17", "Liver, pancreas, glands", "What sits at the centre of a classic hepatic lobule?", "Central vein"],
+["ac18", "Liver, pancreas, glands", "What sits at the centre of a portal lobule?", "Portal triad"],
+["ac19", "Liver, pancreas, glands", "Which acinus zone has the most oxygen?", "Zone 1 (periportal)"],
+["ac20", "Liver, pancreas, glands", "Which acinus zone is most prone to injury?", "Zone 3 (pericentral)"],
+["ac21", "Liver, pancreas, glands", "Which cells store vitamin A in the liver?", "Ito (stellate) cells"],
+["ac22", "Liver, pancreas, glands", "What are Kupffer cells?", "Macrophages in the liver sinusoids"],
+["ac23", "Liver, pancreas, glands", "Which hormone makes the gallbladder contract?", "Cholecystokinin (CCK)"],
+["ac24", "Liver, pancreas, glands", "Which two ducts join to form the common bile duct?", "Common hepatic duct and cystic duct"],
+["ac25", "Liver, pancreas, glands", "Which layers does the gallbladder lack?", "Muscularis mucosae and submucosa"],
+["ug1", "Kidney and urinary", "Which kidney is lower?", "The right, by about 2.5 cm"],
+["ug2", "Kidney and urinary", "Coverings of the kidney from outside in?", "Renal fascia, adipose capsule, fibrous capsule"],
+["ug3", "Kidney and urinary", "What are renal columns?", "Cortex extending between the renal pyramids"],
+["ug4", "Kidney and urinary", "Name the parts of the renal tubule in order.", "PCT, nephron loop, DCT"],
+["ug5", "Kidney and urinary", "What are the layers of the filtration barrier?", "Fenestrated endothelium, basement membrane, filtration slits of podocytes"],
+["ug6", "Kidney and urinary", "Which tubule segment has a prominent brush border?", "PCT"],
+["ug7", "Kidney and urinary", "Which cells secrete renin?", "Granular (juxtaglomerular) cells of the afferent arteriole"],
+["ug8", "Kidney and urinary", "What does the macula densa sense?", "NaCl in the tubular fluid"],
+["ug9", "Kidney and urinary", "Which nephrons have vasa recta?", "Juxtamedullary nephrons"],
+["ug10", "Kidney and urinary", "Three narrow points of the ureter?", "Ureteropelvic junction, crossing of the external iliac artery, vesico-ureteric junction"],
+["ug11", "Kidney and urinary", "What epithelium lines the bladder?", "Transitional, with umbrella cells"],
+["ug12", "Kidney and urinary", "What bounds the trigone?", "Two ureteral orifices and the internal urethral orifice"],
+["ug13", "Kidney and urinary", "Artery to the lower bladder: male and female?", "Male: inferior vesical. Female: vaginal"],
+["ug14", "Kidney and urinary", "Internal and external urethral sphincters: muscle type?", "Internal: smooth. External: skeletal"],
+["ug15", "Kidney and urinary", "Name the three parts of the male urethra.", "Prostatic, membranous, penile (spongy)"],
+["ug16", "Kidney and urinary", "Prerenal, intrinsic, postrenal: which is caused by a stone?", "Postrenal"],
+["ug17", "Reproductive", "What makes up the pelvic diaphragm?", "Levator ani and coccygeus"],
+["ug18", "Reproductive", "Seminal vesicles and prostate: share of semen?", "2/3 and 1/3"],
+["ug19", "Reproductive", "Prostate zone for cancer, and for benign hyperplasia?", "Peripheral; transition"],
+["ug20", "Reproductive", "Leydig and Sertoli cells: jobs?", "Leydig: testosterone. Sertoli: nourish germ cells, blood–testis barrier"],
+["ug21", "Reproductive", "Internal spermatic fascia, cremaster, external spermatic fascia: origins?", "Transversalis fascia, internal oblique, external oblique aponeurosis"],
+["ug22", "Reproductive", "What becomes the tunica vaginalis?", "Lower part of the processus vaginalis"],
+["ug23", "Reproductive", "Name the arteries of the spermatic cord.", "Testicular, cremasteric, artery to the ductus deferens"],
+["ug24", "Reproductive", "Which erectile body houses the penile urethra?", "Corpus spongiosum"],
+["ug25", "Reproductive", "Which muscle covers the crus of the penis or clitoris?", "Ischiocavernosus"],
+["ug26", "Reproductive", "Where is the rectouterine pouch, and why does it matter?", "Between uterus and rectum; lowest recess of the female peritoneal cavity"],
+["ug27", "Reproductive", "Suspensory and ovarian ligaments: where does each attach the ovary?", "Suspensory: lateral pelvic wall. Ovarian: body of the uterus"],
+["ug28", "Reproductive", "Course of the round ligament?", "Uterus, through the inguinal canal, to the labium majus"],
+["ug29", "Reproductive", "Origins of the ovarian and uterine arteries?", "Ovarian: abdominal aorta. Uterine: internal iliac artery"],
+["ug30", "Reproductive", "Which endometrial layer is shed?", "Stratum functionalis, supplied by spiral arteries"],
+["ug31", "Reproductive", "Main source of progesterone after ovulation?", "Corpus luteum"],
+["ug32", "Reproductive", "Usual site of fertilisation?", "Ampulla of the uterine tube"],
+["ug33", "Reproductive", "Shape of the pelvic inlet: male and female?", "Male: heart-shaped. Female: oval or rounded"],
+["ns1", "Brain", "What do association, commissural and projection fibres connect?", "Same side; the two hemispheres; up and down the CNS"],
+["ns2", "Brain", "Which cortex lies just in front of the central sulcus, and which just behind?", "Primary motor; primary somatosensory"],
+["ns3", "Brain", "Broca’s and Wernicke’s areas: what does each do?", "Broca: produces speech. Wernicke: understands speech and writing"],
+["ns4", "Brain", "Which lobe holds the primary visual cortex?", "Occipital"],
+["ns5", "Brain", "Name the five basal ganglia.", "Caudate, putamen, globus pallidus, subthalamic nucleus, substantia nigra"],
+["ns6", "Brain", "What does the amygdala do?", "Processes fear, anger and other emotions, and emotional memory"],
+["ns7", "Brain", "What does the hippocampus do?", "Memory, learning and navigation"],
+["ns8", "Brain", "Thalamus and hypothalamus: main jobs?", "Thalamus: relay centre. Hypothalamus: homeostasis"],
+["ns9", "Brain", "Superior and inferior colliculi: which reflexes?", "Superior: visual. Inferior: hearing"],
+["ns10", "Brain", "Where are the vital centres for breathing and heart rate?", "Medulla oblongata"],
+["ns11", "Brain", "Job of the flocculonodular lobe?", "Balance and muscle tone, with the vestibular system"],
+["ns12", "Brain", "Name the layers of the blood–brain barrier.", "Endothelium with tight junctions, basement membrane, pericytes, astrocyte feet"],
+["ns13", "Cranial nerves and cord", "Which cranial nerves carry parasympathetic fibres?", "III, VII, IX and X"],
+["ns14", "Cranial nerves and cord", "Which cranial nerves are purely sensory?", "I, II and VIII"],
+["ns15", "Cranial nerves and cord", "Which nerves move the eye?", "III, IV and VI"],
+["ns16", "Cranial nerves and cord", "Which nerve gives taste to the anterior 2/3 of the tongue?", "Facial nerve (VII)"],
+["ns17", "Cranial nerves and cord", "Which nerve moves the tongue?", "Hypoglossal nerve (XII)"],
+["ns18", "Cranial nerves and cord", "Which nerve supplies the muscles of mastication?", "Trigeminal nerve (V)"],
+["ns19", "Cranial nerves and cord", "Where does the adult spinal cord end?", "Vertebral level L1/L2"],
+["ns20", "Cranial nerves and cord", "Dorsal and ventral roots: what does each carry?", "Dorsal: sensory. Ventral: motor"],
+["ns21", "Cranial nerves and cord", "Where is the lateral horn, and what does it hold?", "T1–L2; sympathetic cell bodies"],
+["ns22", "Cranial nerves and cord", "Roots of the cervical and brachial plexuses?", "C1–C4; C5–T1"],
+["ns23", "Cranial nerves and cord", "What is a dermatome?", "Skin area supplied by the sensory part of one spinal nerve"],
+["ns24", "Meninges and brain vessels", "Name the meninges from outside in.", "Dura, arachnoid, pia"],
+["ns25", "Meninges and brain vessels", "Which space contains CSF?", "Subarachnoid space"],
+["ns26", "Meninges and brain vessels", "Epidural haematoma: which vessel?", "Middle meningeal artery"],
+["ns27", "Meninges and brain vessels", "Subdural haematoma: which vessels?", "Bridging (cerebral) veins"],
+["ns28", "Meninges and brain vessels", "Usual cause of subarachnoid bleeding in the slides?", "Ruptured aneurysm"],
+["ns29", "Meninges and brain vessels", "Tentorium cerebelli separates which parts?", "Cerebrum and cerebellum"],
+["ns30", "Meninges and brain vessels", "Nerves related to the cavernous sinus?", "III, IV, V1, V2 and VI"],
+["ns31", "Meninges and brain vessels", "What joins the lateral and third ventricles?", "Interventricular foramen"],
+["ns32", "Meninges and brain vessels", "What does the choroid plexus make?", "Cerebrospinal fluid"],
+["ns33", "Meninges and brain vessels", "Territory of the anterior, middle and posterior cerebral arteries?", "Medial and dorsal front; lateral; posteromedial"],
+["ns34", "Meninges and brain vessels", "What do the vertebral arteries form when they join?", "Basilar artery"],
+["ns35", "Meninges and brain vessels", "Which arteries does the posterior communicating artery join?", "Internal carotid and posterior cerebral"],
+["pw1", "Pathways", "What does the spinothalamic tract carry?", "Pain, temperature, crude touch and pressure"],
+["pw2", "Pathways", "What does the dorsal column pathway carry?", "Fine touch, vibration, conscious proprioception"],
+["pw3", "Pathways", "Where does the spinothalamic tract cross?", "Anterior white commissure of the spinal cord"],
+["pw4", "Pathways", "Where does the dorsal column pathway cross?", "Lower medulla, as internal arcuate fibres"],
+["pw5", "Pathways", "In both conscious sensory pathways, which neuron crosses?", "The second"],
+["pw6", "Pathways", "Gracilis and cuneatus: which body regions?", "Gracilis: lower body. Cuneatus: upper body"],
+["pw7", "Pathways", "Name of the crossed dorsal column fibres in the brainstem?", "Medial lemniscus"],
+["pw8", "Pathways", "Syringomyelia: what is lost, and where?", "Pain and temperature in both upper limbs, shoulders and chest"],
+["pw9", "Pathways", "Tabes dorsalis damages which part of the cord?", "Dorsal roots and dorsal columns, mainly lumbosacral"],
+["pw10", "Pathways", "What do the spinocerebellar tracts carry?", "Unconscious proprioception to the cerebellum"],
+["pw11", "Pathways", "Where do about 80% of corticospinal fibres cross?", "Pyramidal decussation, in the lower medulla"],
+["pw12", "Pathways", "Corticospinal and corticobulbar tracts: what does each control?", "Corticospinal: below the head. Corticobulbar: head and neck"],
+["pw13", "Pathways", "Where is the cell body of a lower motor neuron to a limb?", "Ventral horn of the spinal cord"],
+["pw14", "Pathways", "Give four signs of an upper motor neuron lesion.", "Hypertonia, exaggerated deep reflexes, Babinski’s sign, clonus"],
+["pw15", "Pathways", "Give four signs of a lower motor neuron lesion.", "Hypotonia, flaccid paralysis, lost reflexes, muscle wasting"],
+["pw16", "Pathways", "Rubrospinal and lateral vestibulospinal tracts: which muscles?", "Rubrospinal: flexors. Lateral vestibulospinal: extensors"],
+["pw17", "Pathways", "Right cord hemisection: which side loses pain below it?", "Left"],
+["pw18", "Pathways", "Right cord hemisection: which side loses movement and proprioception?", "Right"],
+["en1", "Endocrine", "Name the three types of control of hormone release.", "Humoral, neural, hormonal"],
+["en2", "Endocrine", "What does the pineal gland secrete?", "Melatonin"],
+["en3", "Endocrine", "Which bony structure holds the pituitary?", "Sella turcica of the sphenoid bone"],
+["en4", "Endocrine", "How do hypothalamic hormones reach the anterior pituitary?", "Hypophyseal portal veins"],
+["en5", "Endocrine", "Which hormones does the posterior pituitary release?", "ADH and oxytocin"],
+["en6", "Endocrine", "Which pituitary cells secrete GH and prolactin?", "Acidophils"],
+["en7", "Endocrine", "Which hormones do basophils secrete?", "TSH, ACTH, FSH and LH"],
+["en8", "Endocrine", "Prolactin and oxytocin: which produces milk and which ejects it?", "Prolactin produces; oxytocin ejects"],
+["en9", "Endocrine", "Most common pituitary adenoma?", "Lactotroph adenoma (prolactin)"],
+["en10", "Endocrine", "Which cells make T3 and T4?", "Follicular cells of the thyroid"],
+["en11", "Endocrine", "PTH and calcitonin: effect on blood calcium?", "PTH raises it; calcitonin lowers it"],
+["en12", "Endocrine", "Which cells secrete PTH?", "Chief cells of the parathyroid"],
+["en13", "Endocrine", "What drives the thyroid in Graves’ disease?", "Thyroid-stimulating immunoglobulins (TSI)"],
+["en14", "Endocrine", "What share of plasma calcium is free and ionised?", "About 45%"],
+["en15", "Endocrine", "Zones of the adrenal cortex from outside in?", "Glomerulosa, fasciculata, reticularis"],
+["en16", "Endocrine", "Aldosterone, cortisol, androgens: which zones?", "Glomerulosa, fasciculata, reticularis"],
+["en17", "Endocrine", "What does aldosterone do?", "Keeps sodium and water, loses potassium, raises blood pressure"],
+["en18", "Endocrine", "Give three signs of Cushing’s syndrome.", "Round face, truncal obesity, easy bruising (also osteoporosis, hypertension)"],
+["en19", "Endocrine", "Secondary adrenal insufficiency from steroid drugs: which hormone is low?", "Cortisol only"],
+["en20", "Endocrine", "Ghrelin and leptin: source and effect?", "Ghrelin: stomach, raises hunger. Leptin: fat cells, lowers hunger"],
+["en21", "Endocrine", "What does erythropoietin do?", "Stimulates red blood cell formation in bone marrow"],
+["en22", "Endocrine", "Which hormone do ovulation kits detect? And pregnancy kits?", "LH; hCG"],
+["en23", "Endocrine", "What does hCG maintain?", "The corpus luteum"],
+["en24", "Endocrine", "When does the placenta take over from the corpus luteum?", "About week 8 of gestation"]];
+const M=[['Epithelium and site',[['Simple squamous','Air sacs of the lung'],['Simple cuboidal','Kidney tubules'],['Simple columnar','Digestive tract lining'],['Pseudostratified columnar','Trachea'],['Transitional','Ureter'],['Stratified squamous, keratinised','Epidermis'],['Stratified squamous, non-keratinised','Oesophagus'],['Stratified cuboidal','Largest sweat gland ducts'],['Stratified columnar','Male urethra']]],
+['Cell and role',[['Osteoblast','Releases bone matrix and starts mineralisation'],['Osteoclast','Resorbs bone with acids and enzymes'],['Osteocyte','Maintains bone matrix day to day'],['Osteogenic cell','Stem cell in periosteum and endosteum'],['Chondrocyte','Mature cartilage cell in a lacuna'],['Fibroblast','Makes tropocollagen'],['Astrocyte','Forms the blood-brain barrier'],['Microglia','Mediates CNS immune response'],['Schwann cell','Myelinates the PNS'],['Oligodendrocyte','Myelinates the CNS']]],
+['Tissue and site',[['Hyaline cartilage','Costal cartilages'],['Elastic cartilage','Epiglottis'],['Fibrocartilage','Pubic symphysis'],['Loose areolar','Lamina propria'],['Dense irregular','Dermis'],['Adipose','Around the kidneys'],['Cardiac muscle','Heart wall'],['Smooth muscle','Walls of hollow organs']]],
+["Joint and type", [["Shoulder", "Ball-and-socket, shallow socket"], ["Hip", "Ball-and-socket, deep socket"], ["Elbow", "Hinge, capitulum and trochlea"], ["Knee", "Hinge with menisci"], ["Skull suture", "Fibrous, immovable"], ["Pubic symphysis", "Cartilaginous, slightly movable"], ["Radioulnar", "Pronation and supination"], ["Atlantoaxial", "Turning the head for “no”"], ["Atlanto-occipital", "Nodding for “yes”"]]],
+["Bone and landmark", [["Scapula", "Glenoid"], ["Hip bone", "Acetabulum"], ["Axis", "Dens"], ["Sacrum", "Sacral hiatus"], ["Thoracic vertebra", "Costal facet"], ["Cervical vertebra", "Transverse foramen"], ["Tibia", "Medial malleolus"], ["Fibula", "Lateral malleolus"], ["Humerus", "Trochlea"]]],
+["Muscle and action", [["Deltoid", "Abducts the arm"], ["Triceps brachii", "Extends the elbow"], ["Quadriceps femoris", "Extends the knee"], ["Gluteus maximus", "Extends the hip"], ["Serratus anterior", "Protracts the scapula"], ["Tibialis anterior", "Dorsiflexes and inverts the foot"], ["Peroneus longus", "Everts the foot"], ["Gastrocnemius", "Plantar flexes and flexes the knee"], ["Erector spinae", "Extends the vertebral column"], ["Gracilis", "Adducts the hip"], ["Sartorius", "Flexes the hip and the knee"]]],
+["Injury and structure", [["Winged scapula", "Serratus anterior"], ["Popeye biceps", "Long head tendon of biceps"], ["Golfer’s elbow", "Medial epicondyle"], ["Tennis elbow", "Lateral epicondyle"], ["Hamstring avulsion", "Ischial tuberosity"], ["Tenosynovitis", "Synovial sheath of a tendon"], ["Varicose veins", "Superficial veins of the leg"], ["Gluteal injection injury", "Sciatic nerve"], ["Bursitis", "Fluid-filled sac near a joint"]]],
+["Artery and territory", [["Anterior interventricular", "Anterior 2/3 of the septum"], ["Circumflex", "Posterior wall of the left ventricle"], ["Right marginal", "Right ventricle"], ["Internal carotid", "Orbit and most of the brain"], ["Vertebral", "Brainstem and cerebellum"], ["Coeliac trunk", "Foregut"], ["Superior mesenteric", "Midgut"], ["Inferior mesenteric", "Hindgut"], ["Popliteal", "Knee region"], ["Internal iliac", "Pelvis"]]],
+["Vein and where it drains", [["Coronary sinus", "Right atrium"], ["Pulmonary veins", "Left atrium"], ["Left gonadal vein", "Left renal vein"], ["Right gonadal vein", "Inferior vena cava"], ["Azygos vein", "Superior vena cava"], ["External jugular vein", "Subclavian vein"], ["Internal jugular vein", "Brachiocephalic vein"], ["Hepatic portal vein", "Liver"]]],
+["Airway and feature", [["Nasopharynx", "Opening of the Eustachian tube"], ["Oropharynx", "Palatine tonsils"], ["Trachea", "C-shaped cartilage rings"], ["Bronchiole", "No cartilage"], ["Respiratory bronchiole", "First scattered alveoli"], ["Left lung", "Lingula"], ["Right lung", "Horizontal fissure"], ["Type II cell", "Surfactant"], ["Arytenoid cartilage", "Vocal ligament attachment"]]],
+["Gut region and feature", [["Oesophagus", "Adventitia"], ["Stomach", "Oblique muscle layer"], ["Duodenum", "Brunner’s glands"], ["Jejunum", "Most plicae circulares"], ["Ileum", "Peyer’s patches"], ["Colon", "Taeniae coli"], ["Appendix", "Lymphoid tissue, no taeniae"], ["Rectum", "Transverse folds"], ["Anal canal", "Pectinate line"]]],
+["Gut structure and job", [["Goblet cell", "Secretes mucus"], ["Paneth cell", "Secretes lysozyme"], ["Enterocyte", "Absorbs nutrients"], ["Lacteal", "Carries absorbed lipid"], ["Meissner’s plexus", "Controls gland secretion"], ["Greater omentum", "Policeman of the abdomen"], ["Uvula and soft palate", "Close the nasal passages"], ["Pyloric sphincter", "Guards the exit of the stomach"]]],
+["Digestive cell and product", [["Parietal cell", "Hydrochloric acid"], ["Chief cell", "Pepsinogen"], ["G cell", "Gastrin"], ["ECL cell", "Histamine"], ["Alpha cell", "Glucagon"], ["Beta cell", "Insulin"], ["Hepatocyte", "Bile"], ["Ito cell", "Stored vitamin A"], ["Acinar cell", "Trypsinogen"]]],
+["Liver structure and clue", [["Hepatic lobule", "Hexagon, follows blood"], ["Portal lobule", "Triangle, follows bile"], ["Hepatic acinus", "Oval, follows oxygen"], ["Space of Disse", "Between endothelium and hepatocyte"], ["Quadrate lobe", "Beside the gallbladder"], ["Caudate lobe", "Beside the inferior vena cava"], ["Round ligament", "Remnant of the umbilical vein"], ["Porta hepatis", "Crossbar of the H"]]],
+["Kidney structure and job", [["Glomerulus", "Filters blood"], ["PCT", "Bulk reabsorption"], ["Ascending limb", "Reabsorbs sodium and chloride"], ["Descending limb", "Reabsorbs water"], ["Podocyte", "Forms filtration slits"], ["Macula densa", "Senses NaCl"], ["Granular cell", "Secretes renin"], ["Vasa recta", "Help to concentrate urine"], ["Trigone", "Stretch-sensitive bladder base"]]],
+["Male and female partners", [["Bulb of penis", "Bulb of vestibule"], ["Glans penis", "Glans clitoris"], ["Crus of penis", "Crus of clitoris"], ["Cowper’s gland", "Bartholin’s gland"], ["Testicular artery", "Ovarian artery"], ["Inferior vesical artery", "Vaginal artery"], ["Rectovesical pouch", "Rectouterine pouch"]]],
+["Reproductive structure and clue", [["Epididymis", "Sperm mature here"], ["Gubernaculum", "Guides descent of the testis"], ["Round ligament", "Passes through the inguinal canal"], ["Suspensory ligament", "Carries the ovarian vessels"], ["Corpus luteum", "Secretes progesterone"], ["Acrosome", "Enzymes in the sperm head"], ["Perineal body", "Meeting point of perineal muscles"], ["Ampulla of uterine tube", "Usual site of fertilisation"]]],
+["Brain area and function", [["Prefrontal cortex", "Personality and judgement"], ["Primary motor cortex", "Movement of the opposite side"], ["Broca’s area", "Producing speech"], ["Wernicke’s area", "Understanding speech"], ["Primary somatosensory cortex", "Body sensation"], ["Hippocampus", "Memory and navigation"], ["Amygdala", "Fear and emotion"], ["Hypothalamus", "Homeostasis"], ["Medulla", "Vital centres"], ["Cerebellum", "Smooth, accurate movement"]]],
+["Cranial nerve and job", [["I Olfactory", "Smell"], ["II Optic", "Vision"], ["III Oculomotor", "Most eye muscles"], ["IV Trochlear", "Superior oblique"], ["V Trigeminal", "Face sensation and chewing"], ["VI Abducens", "Lateral rectus"], ["VII Facial", "Facial expression"], ["VIII Vestibulocochlear", "Hearing and balance"], ["IX Glossopharyngeal", "Taste, posterior tongue"], ["X Vagus", "Heart, lungs and gut"], ["XI Accessory", "Trapezius"], ["XII Hypoglossal", "Tongue muscles"]]],
+["Vessel or space and clue", [["Middle meningeal artery", "Epidural haematoma"], ["Bridging veins", "Subdural haematoma"], ["Circle of Willis", "Common site of aneurysm"], ["Lumbar cistern", "Lumbar puncture"], ["Arachnoid granulations", "Return CSF to venous blood"], ["Cavernous sinus", "Danger triangle of the face"], ["Middle cerebral artery", "Lateral hemisphere"], ["Posterior cerebral artery", "Occipital lobe"], ["Sigmoid sinus", "Becomes the internal jugular vein"]]],
+["Tract and crossing point", [["Spinothalamic", "Anterior white commissure"], ["Dorsal column pathway", "Internal arcuate fibres, lower medulla"], ["Lateral corticospinal", "Pyramidal decussation"], ["Ventral corticospinal", "Cord, at the level where it ends"], ["Dorsal spinocerebellar", "Does not cross"], ["Rubrospinal", "Ventral tegmental decussation"], ["Tectospinal", "Dorsal tegmental decussation"]]],
+["Lesion and finding", [["Upper motor neuron", "Spastic paralysis"], ["Lower motor neuron", "Flaccid paralysis with wasting"], ["Dorsal column", "Sways with eyes closed"], ["Anterior white commissure", "Pain lost in both arms"], ["Right cord hemisection", "Pain lost in the left leg"], ["Right internal capsule", "Weak left arm and leg"], ["Substantia nigra", "Parkinson’s disease"], ["Wernicke’s area", "Cannot understand speech"]]],
+["Hormone and action", [["ADH", "Kidney keeps more water"], ["Oxytocin", "Labour and milk ejection"], ["Prolactin", "Milk production"], ["ACTH", "Stimulates the adrenal cortex"], ["Calcitonin", "Lowers blood calcium"], ["PTH", "Raises blood calcium"], ["Aldosterone", "Keeps sodium"], ["Cortisol", "Maintains blood glucose"], ["Ghrelin", "Raises hunger"], ["Erythropoietin", "More red blood cells"], ["Melatonin", "Body clock"], ["hCG", "Keeps the corpus luteum alive"]]],
+["Endocrine cell and hormone", [["Follicular cell", "Thyroxine"], ["Parafollicular cell", "Calcitonin"], ["Chief cell of parathyroid", "Parathyroid hormone"], ["Leydig cell", "Testosterone"], ["Alpha cell of islet", "Glucagon"], ["Beta cell of islet", "Insulin"], ["Zona glomerulosa", "Aldosterone"], ["Zona fasciculata", "Cortisol"], ["Adrenal medulla", "Adrenaline"], ["Corpus luteum", "Progesterone"]]],
+["Endocrine disorder and cause", [["Acromegaly", "Excess GH in an adult"], ["Cushing’s disease", "Pituitary tumour secreting ACTH"], ["Graves’ disease", "Antibodies that act like TSH"], ["Cretinism", "Lack of thyroid hormone in infancy"], ["Primary adrenal insufficiency", "Autoimmune loss of the cortex"], ["Secondary adrenal insufficiency", "Long-term steroid drugs"], ["Diabetes", "Dysfunction of the pancreatic islets"]]]];
+const O=[['Epiphyseal plate',['Reserve cartilage','Proliferation','Hypertrophy','Calcified cartilage','Resorption'],'Zones from the epiphysis towards the diaphysis'],
+['Membranous osteogenesis',['Mesenchymal cells migrate and aggregate','Primary ossification centre forms','Mesenchymal cells become osteogenic cells','Osteogenic cells become osteoblasts','Trapped osteoblasts mature into osteocytes','Matrix calcifies into trabeculae; periosteum forms','Remodelling gives inner spongy and outer compact bone'],'Steps of membranous osteogenesis'],
+['Chondral osteogenesis',['Hyaline cartilage model develops','Cartilage calcifies and a bone collar forms','Primary ossification centre forms in the diaphysis','Secondary ossification centres form in the epiphyses','Bone replaces cartilage except articular cartilage and plates','Epiphyseal plates ossify into epiphyseal lines'],'Steps of chondral osteogenesis'],
+['Blood to osteocyte',['Vessel in the periosteum','Perforating (Volkmann’s) canal','Osteonal (haversian) canal','Canaliculi','Osteocyte in its lacuna'],'Route of a nutrient into compact bone'],
+["Vertebral regions", ["Cervical (7)", "Thoracic (12)", "Lumbar (5)", "Sacral (5 fused)", "Coccygeal (4 fused)"], "Regions from superior to inferior"],
+["Shoulder to fingertip", ["Sternoclavicular joint", "Acromioclavicular joint", "Shoulder joint", "Elbow joint", "Wrist joint", "CMC joint", "MCP joint", "PIP joint", "DIP joint"], "Joints from the sternum to the fingertip"],
+["Weight to the heel", ["Lumbar vertebrae", "Sacrum", "Hip bone", "Femur", "Tibia", "Talus", "Calcaneus"], "Path of body weight from the spine to the heel"],
+["Knee extensor chain", ["Quadriceps muscle", "Quadriceps tendon", "Patella", "Patellar tendon", "Tibial tuberosity"], "Force from the thigh muscle to the tibia"],
+["Limb layers", ["Skin", "Superficial fascia", "Deep fascia", "Muscle compartment", "Bone"], "Layers of a limb from superficial to deep"],
+["Blood through the heart", ["Venae cavae", "Right atrium", "Tricuspid valve", "Right ventricle", "Pulmonary valve", "Pulmonary arteries", "Lung capillaries", "Pulmonary veins", "Left atrium", "Mitral valve", "Left ventricle", "Aortic valve", "Aorta"], "Blood flow from the venae cavae to the aorta"],
+["Heartbeat", ["SA node", "AV node", "AV bundle", "Bundle branches", "Purkinje fibres"], "Path of the electrical impulse"],
+["Heart layers", ["Fibrous pericardium", "Parietal serous pericardium", "Pericardial cavity", "Epicardium", "Myocardium", "Endocardium"], "Layers from superficial to deep"],
+["Leg arteries", ["Common iliac", "External iliac", "Femoral", "Popliteal", "Posterior tibial"], "Arteries from the pelvis to the leg"],
+["Airway", ["Nasal cavity", "Pharynx", "Larynx", "Trachea", "Main bronchus", "Lobar bronchus", "Segmental bronchus", "Terminal bronchiole", "Respiratory bronchiole", "Alveolar duct", "Alveolus"], "Path of air from the nose to the alveolus"],
+["Gut wall", ["Epithelium", "Lamina propria", "Muscularis mucosae", "Submucosa", "Circular muscle", "Longitudinal muscle", "Serosa"], "Layers from the lumen outwards"],
+["Food through the gut", ["Oesophagus", "Stomach", "Duodenum", "Jejunum", "Ileum", "Caecum", "Ascending colon", "Transverse colon", "Descending colon", "Sigmoid colon", "Rectum", "Anal canal"], "Path of food from the oesophagus"],
+["Bile to storage", ["Hepatocyte", "Bile canaliculus", "Bile duct in the portal triad", "Left or right hepatic duct", "Common hepatic duct", "Cystic duct", "Gallbladder"], "Path of bile from the liver to the gallbladder"],
+["Gut blood to the heart", ["Villus capillary", "Superior mesenteric vein", "Hepatic portal vein", "Liver sinusoid", "Central vein", "Hepatic vein", "Inferior vena cava", "Right atrium"], "Path of absorbed glucose back to the heart"],
+["Blood through the kidney", ["Renal artery", "Segmental artery", "Interlobar artery", "Arcuate artery", "Cortical radiate artery", "Afferent arteriole", "Glomerulus", "Efferent arteriole", "Peritubular capillaries", "Renal vein"], "Blood flow from the renal artery to the renal vein"],
+["Urine flow", ["Capsular space", "PCT", "Nephron loop", "DCT", "Collecting duct", "Minor calyx", "Major calyx", "Renal pelvis", "Ureter", "Bladder", "Urethra"], "Path of filtrate and urine"],
+["Sperm route", ["Seminiferous tubule", "Rete testis", "Efferent ductules", "Epididymis", "Ductus deferens", "Ejaculatory duct", "Prostatic urethra", "Membranous urethra", "Penile urethra"], "Path of sperm from the testis"],
+["Scrotal layers", ["Skin", "Dartos muscle", "External spermatic fascia", "Cremaster", "Internal spermatic fascia", "Tunica vaginalis", "Tunica albuginea"], "Layers from the skin to the testis"],
+["Cranial nerves", ["Olfactory", "Optic", "Oculomotor", "Trochlear", "Trigeminal", "Abducens", "Facial", "Vestibulocochlear", "Glossopharyngeal", "Vagus", "Accessory", "Hypoglossal"], "Cranial nerves I to XII"],
+["CSF route", ["Choroid plexus", "Lateral ventricle", "Interventricular foramen", "Third ventricle", "Cerebral aqueduct", "Fourth ventricle", "Subarachnoid space", "Arachnoid granulations", "Superior sagittal sinus", "Internal jugular vein"], "Path of CSF from the choroid plexus"],
+["Scalp to brain", ["Scalp", "Skull", "Dura mater", "Arachnoid mater", "Subarachnoid space", "Pia mater", "Brain"], "Layers from the scalp inwards"],
+["Pain pathway", ["Skin receptor", "Dorsal root ganglion", "Dorsal horn synapse", "Anterior white commissure", "Spinothalamic tract", "Spinal lemniscus", "Thalamus", "Internal capsule", "Somatosensory cortex"], "Path of pain from the skin to the cortex"],
+["Fine touch pathway", ["Skin receptor", "Dorsal root ganglion", "Dorsal column", "Nucleus gracilis or cuneatus", "Internal arcuate fibres", "Medial lemniscus", "Thalamus", "Internal capsule", "Somatosensory cortex"], "Path of fine touch from the skin to the cortex"],
+["Motor pathway", ["Primary motor cortex", "Internal capsule", "Cerebral peduncle", "Medullary pyramid", "Pyramidal decussation", "Lateral corticospinal tract", "Ventral horn synapse", "Ventral root", "Muscle"], "Path of a voluntary movement command"],
+["Thyroid axis", ["Hypothalamus", "TRH", "Hypophyseal portal veins", "Anterior pituitary", "TSH", "Thyroid follicular cells", "T3 and T4", "Body cells"], "Control of thyroid hormone from the brain"],
+["Stress axis", ["Stress", "CRH from the hypothalamus", "ACTH from the anterior pituitary", "Zona fasciculata", "Cortisol", "Negative feedback on the hypothalamus"], "The slow response to stress"],
+["Adrenal layers", ["Capsule", "Zona glomerulosa", "Zona fasciculata", "Zona reticularis", "Medulla"], "Layers of the adrenal gland from outside in"],
+["Start of labour", ["Fetal ACTH", "Fetal cortisol", "Progesterone effect falls and oestrogen rises", "Uterus more sensitive to oxytocin", "Labour"], "How birth begins, according to the slides"]];
+// ---------- theme ----------
+const root=document.documentElement,isDark=()=>root.dataset.theme?root.dataset.theme=='dark':night.matches;
+const sun='<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/>',moon='<path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"/>';
+function paint(){const d=isDark();$('theme').innerHTML=`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d?sun:moon}</svg>`;$('theme').setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');document.querySelector('meta[name=theme-color]').content=d?'#170c22':'#f3e4ee'}
+$('theme').onclick=()=>{const v=isDark()?'light':'dark';root.dataset.theme=v;save('sbms-theme',v==(night.matches?'dark':'light')?null:v);paint()};
+night.addEventListener('change',()=>{if(!load('sbms-theme',null))delete root.dataset.theme;paint()});
+new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:['data-theme']});
+// ---------- flashcards ----------
+let known=new Set(load('sbms-known',[])),topic='All',dk=[],at0=0,flip=false;
+const topics=['All',...new Set(C.map(c=>c[1]))],cur=()=>dk[at0];
+const inT=(t=topic)=>C.filter(c=>t=='All'||c[1]==t);
+$('topics').innerHTML=topics.map(t=>`<button data-v="${esc(t)}"><span>${esc(t)}</span><small></small></button>`).join('');
+function build(){dk=shuf(inT().filter(c=>!known.has(c[0])));at0=0;flip=false;drawC();label()}
+function drawC(){const c=cur();$('card').classList.toggle('back',flip&&!!c);
+$('card').innerHTML=c?`<span>${esc(flip?c[3]:c[2])}</span><small>${flip?'Answer. Tap to see the question':'Tap to reveal the answer'}</small>`:'<span>You know every card in this set.</span><small>Reset progress to go again</small>';
+$('got').disabled=$('again').disabled=!c;$('prev').disabled=$('next').disabled=dk.length<2;
+topics.forEach((t,i)=>{const a=inT(t),b=$('topics').children[i],n=a.filter(c=>known.has(c[0])).length;b.setAttribute('aria-pressed',t==topic);b.lastChild.textContent=`${n}/${a.length}`;b.lastChild.setAttribute('aria-label',`${n} of ${a.length} known`);
+if(t==topic){$('cstat').textContent=`${n} of ${a.length} cards known`;$('bar').firstChild.style.transform=`scaleX(${n/a.length})`}})}
+const slide=d=>move($('card'),{transform:`translateX(${d*36}px) scale(.98)`,opacity:.2});
+function step(d){if(dk.length<2)return;at0=(at0+d+dk.length)%dk.length;flip=false;drawC();slide(d)}
+$('topics').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v){topic=v;build();slide(1);sheet(false)}};
+$('card').onclick=()=>{if(cur()){flip=!flip;drawC();move($('card'),{transform:`perspective(1200px) rotateY(${flip?-88:88}deg)`,opacity:.7},560)}};
+$('got').onclick=()=>{const c=cur();if(!c)return;known.add(c[0]);save('sbms-known',[...known]);dk.splice(at0,1);if(at0>=dk.length)at0=0;flip=false;drawC();slide(1)};
+// "Show again soon" brings the card back after four others
+$('again').onclick=()=>{const c=cur();if(!c)return;dk.splice(at0,1);const n=dk.length;if(at0>=n)at0=0;const p=at0+Math.min(4,n);if(p<=n)dk.splice(p,0,c);else{dk.splice(p-n,0,c);at0++}flip=false;drawC();slide(1)};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('reset').onclick=()=>{const n=inT().filter(c=>known.has(c[0])).length;$('rt').textContent=n?`This marks ${n} known ${n==1?'card':'cards'} in ${topic=='All'?'all topics':'“'+topic+'”'} as not known.`:'No cards in this set are marked as known. This only reshuffles them.';$('rd').returnValue='';$('rd').showModal()};
+$('rd').onclose=()=>{if($('rd').returnValue=='y'){inT().forEach(c=>known.delete(c[0]));save('sbms-known',[...known]);build()}};
+// ---------- match ----------
+let set=0,pick=null,left=0,miss=0;
+$('sets').innerHTML=M.map((m,i)=>`<button data-i="${i}">${esc(m[0])}</button>`).join('');
+function newM(){pick=null;miss=0;const p=shuf(M[set][1]).slice(0,6);left=p.length;$('mh').textContent=M[set][0];press('sets',set);
+const b=k=>shuf(p).map(x=>`<button data-p="${esc(x[0])}">${esc(x[k])}</button>`).join('');$('ml').innerHTML=b(0);$('mr').innerHTML=b(1);$('mstat').textContent='';label()}
+$('sets').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i){set=+i;newM();sheet(false)}};
+$('ml').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;pick?.classList.remove('sel');pick=b;b.classList.add('sel')};
+$('mr').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(!pick){$('mstat').textContent='Choose one on the left first.';return}
+if(b.dataset.p==pick.dataset.p){[b,pick].forEach(x=>{x.disabled=true;x.className='done'});pick=null;left--;$('mstat').textContent=left?'Correct.':`All matched, with ${miss} wrong ${miss==1?'try':'tries'}.`}
+else{miss++;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),900);$('mstat').textContent='Not that one. Try again.'}};
+$('mnew').onclick=newM;
+// ---------- order ----------
+let os=0,at=0,om=0;
+$('seqs').innerHTML=O.map((o,i)=>`<button data-i="${i}">${esc(o[0])}</button>`).join('');
+function newO(){at=om=0;const s=O[os];$('oh').textContent=s[2];press('seqs',os);$('seq').innerHTML='';$('ostat').textContent='';$('pool').innerHTML=shuf(s[1].map((t,i)=>[t,i])).map(([t,i])=>`<button data-n="${i}">${esc(t)}</button>`).join('');label()}
+$('seqs').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i){os=+i;newO();sheet(false)}};
+$('pool').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.n==at){const l=document.createElement('li');l.textContent=b.textContent;$('seq').append(l);move(l,{transform:'translateY(10px)',opacity:0});b.remove();at++;$('ostat').textContent=at==O[os][1].length?`Complete, with ${om} wrong ${om==1?'tap':'taps'}.`:'Correct. What comes next?'}else{om++;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),900);$('ostat').textContent='Not yet. Something comes before that.'}};
+$('onew').onclick=newO;
+// ---------- tap the structure ----------
+const S1={fib:['Periosteum: outer fibrous layer','The outer layer is tough fibrous connective tissue.'],cel:['Periosteum: inner cellular layer','It holds osteogenic cells, ready for growth and repair.'],hav:['Osteonal (haversian) canal','It carries blood vessels, lymphatic vessels and nerves.'],vol:['Perforating (Volkmann’s) canal','It links the periosteal supply to the osteonal canals.'],lac:['Lacuna with its osteocyte','Canaliculi radiate from each lacuna.'],lam:['Concentric lamella of an osteon','Rings of matrix surround the central canal.'],int:['Interstitial lamellae','They fill the gaps between osteons.']};
+const ost=(x,y,r)=>{let s='';for(let i=5;i>0;i--)s+=`<circle data-k="lam" cx="${x}" cy="${y}" r="${r*(.18+i*.164)}" fill="${i%2?'#e9b9a6':'#f6d3c1'}" stroke="#a8604f"/>`;
+let l='';[.43,.76].forEach((f,n)=>{const c=n?9:5;for(let i=0;i<c;i++){const a=i/c*6.283+n*.35,X=x+Math.cos(a)*r*f,Y=y+Math.sin(a)*r*f,d=a*57.3+90;l+=`<g data-k="lac" transform="translate(${X} ${Y}) rotate(${d})"><circle r="13" fill="transparent"/><path d="M-6-11L-3 0-6 11M0-12V12M6-11L3 0 6 11" stroke="#4a2373" fill="none"/><ellipse rx="9" ry="4" fill="#4a2373"/></g>`}});return[s,l]};
+const os2=[[330,215,150],[610,105,95],[610,320,92]].map(a=>[a,...ost(...a)]);
+const F1=`<rect data-k="int" x="70" width="690" height="420" fill="#f3dfc4"/><path d="M470 0Q500 210 470 420M490 0Q520 210 490 420M180 0Q150 40 90 60M200 420Q150 370 90 360" stroke="#c39c74" fill="none" pointer-events="none"/><rect data-k="fib" width="42" height="420" fill="#c2185b"/><rect data-k="cel" x="42" width="28" height="420" fill="#f29ab8"/><g pointer-events="none">${Array.from({length:14},(_,i)=>`<circle cx="56" cy="${16+i*30}" r="6" fill="#4a2373"/>`).join('')}${Array.from({length:9},(_,i)=>`<path d="M${5+i*4.3} 0Q${9+i*4.3} 210 ${5+i*4.3} 420" stroke="#ffffff55" fill="none"/>`).join('')}</g>`+os2.map(o=>o[1]).join('')+`<g data-k="vol"><path d="M70 215H330" stroke="#7a1f1f" stroke-width="22"/><path d="M70 215H330" stroke="#e25353" stroke-width="7"/></g>`+os2.map(([[x,y,r],,l])=>l+`<g data-k="hav"><circle cx="${x}" cy="${y}" r="${r*.18}" fill="#7a1f1f"/><circle cx="${x-r*.06}" cy="${y}" r="${r*.07}" fill="#e25353"/><circle cx="${x+r*.08}" cy="${y}" r="${r*.07}" fill="#6d8fe0"/></g>`).join('');
+const S2={gra:['Fasciculus gracilis','Fine touch and position from the lower body. It crosses in the lower medulla.'],cun:['Fasciculus cuneatus','Fine touch and position from the upper body. It crosses in the lower medulla.'],spt:['Spinothalamic tract','Pain, temperature and crude touch from the opposite side. It has already crossed.'],dsc:['Dorsal spinocerebellar tract','Unconscious proprioception. It does not cross.'],vsc:['Ventral spinocerebellar tract','Crosses in the cord and runs to the cerebellum.'],lcs:['Lateral corticospinal tract','Skilled movement of the same side. It crossed at the pyramids.'],rub:['Rubrospinal tract','Tone of flexor muscles, from the red nucleus.'],vcs:['Ventral corticospinal tract','Most of its fibres cross at the level where they end.'],ves:['Vestibulospinal tract','Extensor tone and posture.'],tec:['Tectospinal tract','Turns the head and neck towards visual stimuli.'],dh:['Dorsal horn','Sensory processing. Pain fibres synapse here.'],lh:['Lateral horn','Sympathetic cell bodies, only at T1 to L2.'],vh:['Ventral horn','Cell bodies of lower motor neurons.'],awc:['Anterior white commissure','Pain and temperature fibres cross here. Syringomyelia damages it.']};
+const arc=(k,a,b,rx,ry,w,f)=>{const q=t=>[380-rx*Math.cos(t/57.3),215-ry*Math.sin(t/57.3)].join(' ');return`<path data-k="${k}" d="M${q(a)}A${rx} ${ry} 0 0 ${b>a?1:0} ${q(b)}" stroke="${f}" stroke-width="${w}" fill="none"/>`};
+const el=(k,x,y,a,b,f)=>`<ellipse data-k="${k}" cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" stroke="#fff"/>`;
+const half=`<path data-k="gra" d="M378 27V186L356 184 322 32Q350 27 378 27Z" fill="#3f8fc4" stroke="#fff"/><path data-k="cun" d="M317 33L351 184 334 180 252 59Q282 40 317 33Z" fill="#7bb8de" stroke="#fff"/><path data-k="dh" d="M334 188L247 62 220 78 291 206Z" fill="#d79aa8"/><path d="M334 187L290 205 285 246 345 241 381 239V187Z" fill="#e3b3bd"/><path data-k="lh" d="M291 201L248 223 286 249Z" fill="#b9667c"/><path data-k="vh" d="M286 246L240 292Q250 326 305 314L346 241Z" fill="#c97f92"/>`+arc('dsc',6,46,284,175,26,'#5a4ba3')+arc('vsc',-6,-46,284,175,26,'#8d7fd0')+arc('spt',-14,-46,236,138,26,'#2f5d9e')+el('lcs',192,180,34,40,'#e58a2b')+el('rub',188,235,28,13,'#f2bd6b')+el('vcs',361,322,13,42,'#d9691e')+el('ves',292,360,34,14,'#f0a35a')+el('tec',342,381,12,12,'#b9541a');
+const F2=`<ellipse cx="380" cy="215" rx="302" ry="192" fill="#fdf4e3" stroke="#c39c74" stroke-width="2"/>${half}<g transform="matrix(-1 0 0 1 760 0)">${half}</g><rect data-k="awc" x="346" y="240" width="68" height="17" fill="#ffd84d"/><circle cx="380" cy="213" r="6" fill="#fff" stroke="#7a1f1f" pointer-events="none"/><path d="M380 262V408" stroke="#7a5a3a" stroke-width="4" pointer-events="none"/>`;
+const D=[['Compact bone',S1,F1,'Schematic cross-section of compact bone, not to scale. The bone\'s outer surface is on the left.','#f3dfc4'],['Spinal cord tracts',S2,F2,'Schematic cross-section of the spinal cord, not to scale. Dorsal is at the top. Every tract is on both sides, so tap either one. Blue and purple areas are sensory, and orange areas are motor.','#f6e6ef']];
+let S=S1,sk=[],want,fd=0;
+$('figs').innerHTML=D.map((d,n)=>`<button data-i="${n}">${esc(d[0])}</button>`).join('');
+function fig(i){fd=i;S=D[i][1];sk=[];$('bone').innerHTML=D[i][2];$('bone').style.background=D[i][4];$('snote').textContent=D[i][3];press('figs',i);nextS();label()}
+$('figs').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i){fig(+i);sheet(false)}};
+function nextS(){if(!sk.length)sk=shuf(Object.keys(S));want=sk.pop();$('sq').textContent='Tap: '+S[want][0];$('sstat').textContent=''}
+$('bone').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k)$('sstat').textContent=k==want?'Correct. '+S[k][1]:'That is the '+S[k][0].replace(/^./,c=>c.toLowerCase())+'. Try again.'};
+$('snext').onclick=nextS;
+$('zoom').onclick=()=>{const b=$('fig').classList.toggle('big');$('zoom').textContent=b?'Fit to screen':'Enlarge';$('zoom').setAttribute('aria-pressed',b);if(b)$('fig').scrollLeft=($('fig').scrollWidth-$('fig').clientWidth)/2};
+// ---------- topic sheet (phone) and sidebar ----------
+const T=['cards','match','order','spot'],names={cards:['Topics','Topic'],match:['Sets','Set'],order:['Sequences','Sequence'],spot:['Diagrams','Diagram']};let now='cards',up=false;
+function label(){$('st').textContent=names[now][0];$('ok1').textContent=names[now][1];$('ok2').textContent={cards:()=>topic,match:()=>M[set][0],order:()=>O[os][0],spot:()=>D[fd][0]}[now]()}
+function sheet(o){const was=up;up=o&&phone.matches;$('side').classList.toggle('open',up);$('scrim').classList.toggle('open',up);$('side').inert=phone.matches&&!up;['top','main'].forEach(x=>$(x).inert=up);
+root.style.overflow=up?'hidden':'';$('open').setAttribute('aria-expanded',up);
+if(up){const b=document.querySelector(`#${lists[now]} [aria-pressed=true]`);b?.scrollIntoView({block:'center'});b?.focus({preventScroll:true})}else if(was)$('open').focus({preventScroll:true})}
+const lists={cards:'topics',match:'sets',order:'seqs',spot:'figs'};
+$('open').onclick=()=>sheet(true);$('shut').onclick=$('scrim').onclick=()=>sheet(false);phone.addEventListener('change',()=>{sheet(false);thumb()});
+// ---------- tabs ----------
+const tabs=[...document.querySelectorAll('#tabs button')];
+function thumb(){const b=tabs.find(b=>b.dataset.t==now),t=$('thumb');t.style.width=b.offsetWidth+'px';t.style.transform=`translateX(${b.offsetLeft}px)`}
+function tab(t,go){const d=Math.sign(T.indexOf(t)-T.indexOf(now));now=t;T.forEach(x=>{$(x).hidden=x!=t;$(lists[x]).hidden=x!=t});tabs.forEach(b=>{const s=b.dataset.t==t;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1});save('sbms-tab',t);label();thumb();if(go&&d){move($(t),{transform:`translateX(${d*28}px)`,opacity:0});scrollTo(0,0)}}
+$('tabs').onclick=e=>{const t=e.target.closest('button')?.dataset.t;if(t)tab(t,true)};
+addEventListener('resize',thumb);
+// ---------- keyboard ----------
+$('help').onclick=()=>$('hd').showModal();
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target==d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
+// After a mouse or touch press, let go of the button, so Space flips the card instead of pressing it again
+document.addEventListener('click',e=>{if(e.detail&&!up&&!document.querySelector('dialog[open]')&&e.target.closest?.('button'))document.activeElement?.blur()});
+const turn=(n,len,d)=>(n+d+len)%len;
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
+if(up){if(e.key=='Escape')sheet(false);return}
+const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;
+if(d&&e.target.closest?.('#tabs')){e.preventDefault();tab(T[turn(T.indexOf(now),4,d)],true);tabs.find(b=>b.dataset.t==now).focus();return}
+if(d&&e.target.closest?.('#fig.big'))return;
+if(now=='cards'){if(e.key==' '&&!e.target.closest?.('button')){e.preventDefault();if(!e.repeat)$('card').click()}else if(d){e.preventDefault();step(d)}else if(e.key=='1'&&!e.repeat)$('again').click();else if(e.key=='2'&&!e.repeat)$('got').click()}
+else if(d&&!e.repeat){e.preventDefault();if(now=='match'){set=turn(set,M.length,d);newM()}else if(now=='order'){os=turn(os,O.length,d);newO()}else if(d>0)nextS()}});
+paint();build();newM();newO();fig(0);const t0=load('sbms-tab','cards');tab(T.includes(t0)?t0:'cards');sheet(false);
+}</script></body></html>
